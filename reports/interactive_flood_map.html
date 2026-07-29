@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_ddc6885effe60829bbf5bd8839a52812 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumpopup {
+                            margin: auto;
+                        }
+                       .foliumpopup table{
+                            margin: auto;
+                        }
+                        .foliumpopup tr{
+                            text-align: left;
+                        }
+                        .foliumpopup th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+</head>
+<body>
+    
+    
+    <div style="position: fixed; top: 10px; left: 50px; width: 420px; height: 55px; 
+                background-color: white; border:2px solid grey; z-index:9999; font-size:14px;
+                padding: 6px; border-radius: 5px; box-shadow: 2px 2px 5px rgba(0,0,0,0.3);">
+        <b>Groningen Spatial Flood Risk Dashboard</b><br>
+        <i>Multi-Criteria Spatial Vulnerability Assessment</i>
+    </div>
+    
+    
+            <div class="folium-map" id="map_ddc6885effe60829bbf5bd8839a52812" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_ddc6885effe60829bbf5bd8839a52812 = L.map(
+                "map_ddc6885effe60829bbf5bd8839a52812",
+                {
+                    center: [53.19001625474019, 6.756449420938398],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_4c27e6d4bc9a9ae72bf4e25384efca51 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_4c27e6d4bc9a9ae72bf4e25384efca51.addTo(map_ddc6885effe60829bbf5bd8839a52812);
+        
+    
+        function geo_json_378040335d32b3caf90f9fe151248211_styler(feature) {
+            switch(feature.id) {
+                case "0": case "1": case "4": case "5": case "6": case "7": case "8": case "9": case "10": case "11": case "12": case "13": case "14": case "16": case "17": case "18": case "19": 
+                    return {"color": "#222222", "fillColor": "#a1dab4", "fillOpacity": 0.7, "weight": 1.5};
+                case "2": case "3": case "20": 
+                    return {"color": "#222222", "fillColor": "#2c7fb8", "fillOpacity": 0.7, "weight": 1.5};
+                case "15": 
+                    return {"color": "#222222", "fillColor": "#ffffcc", "fillOpacity": 0.7, "weight": 1.5};
+                default:
+                    return {"color": "#222222", "fillColor": "#41b6c4", "fillOpacity": 0.7, "weight": 1.5};
+            }
+        }
+
+        function geo_json_378040335d32b3caf90f9fe151248211_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_378040335d32b3caf90f9fe151248211 = L.geoJson(null, {
+                onEachFeature: geo_json_378040335d32b3caf90f9fe151248211_onEachFeature,
+            
+                style: geo_json_378040335d32b3caf90f9fe151248211_styler,
+            ...{
+}
+        });
+
+        function geo_json_378040335d32b3caf90f9fe151248211_add (data) {
+            geo_json_378040335d32b3caf90f9fe151248211
+                .addData(data);
+        }
+            geo_json_378040335d32b3caf90f9fe151248211_add({"bbox": [6.1606294541182, 52.91333221135256, 7.247581590768426, 53.47232059275652], "features": [{"bbox": [6.486985052254645, 53.16691904624353, 6.6692905236608695, 53.27025669403542], "geometry": {"coordinates": [[[6.6692905236608695, 53.21775784183918], [6.6326108834164, 53.255136256309406], [6.571341510907612, 53.27025669403542], [6.513766559013932, 53.25357321063613], [6.486985052254645, 53.219567293248815], [6.512901383029587, 53.18561557084866], [6.5685140639212225, 53.16691904624353], [6.642174351898227, 53.17390103563602], [6.6692905236608695, 53.21775784183918]]], "type": "Polygon"}, "id": "0", "properties": {"max_vuln_score": 0.3333, "mean_vuln_score": 0.14242630484302268, "municipality": "Groningen", "std": 0.09775489027686617, "type": "urban", "vuln_category": "Low"}, "type": "Feature"}, {"bbox": [7.0053103200604605, 53.178396968524865, 7.162094218992088, 53.27523480190313], "geometry": {"coordinates": [[[7.162094218992088, 53.229454460563396], [7.139298116340621, 53.2648549387561], [7.081220797248809, 53.27523480190313], [7.018180978967732, 53.26914562556978], [7.0053103200604605, 53.23167090500298], [7.019747227529042, 53.19641391951272], [7.0774288208786515, 53.178396968524865], [7.126361151227455, 53.201129339449885], [7.162094218992088, 53.229454460563396]]], "type": "Polygon"}, "id": "1", "properties": {"max_vuln_score": 0.3333, "mean_vuln_score": 0.32977429748062015, "municipality": "Reiderland", "std": 0.02037662110297588, "type": "coastal", "vuln_category": "Low"}, "type": "Feature"}, {"bbox": [7.041587183600657, 53.082099495472136, 7.233324073598156, 53.1973031858792], "geometry": {"coordinates": [[[7.233324073598156, 53.13850246044849], [7.19796405690402, 53.17557826408433], [7.138032822358925, 53.1973031858792], [7.0821190164153185, 53.17375974137662], [7.041587183600657, 53.141303183765935], [7.081096437083738, 53.108644263717885], [7.13338353977827, 53.082099495472136], [7.189111321493992, 53.106223431195936], [7.233324073598156, 53.13850246044849]]], "type": "Polygon"}, "id": "2", "properties": {"max_vuln_score": 0.6667, "mean_vuln_score": 0.3128319314957438, "municipality": "Bellingwedde", "std": 0.05015800788892237, "type": "coastal", "vuln_category": "High"}, "type": "Feature"}, {"bbox": [6.498039048222019, 53.35511629213798, 6.7346827619253595, 53.47232059275652], "geometry": {"coordinates": [[[6.7346827619253595, 53.41474113980668], [6.675053675459029, 53.45626328594793], [6.607036761532487, 53.47232059275652], [6.525388559448513, 53.46550815360624], [6.498039048222019, 53.4171572821737], [6.532295825953999, 53.37381097537507], [6.603714217427358, 53.35511629213798], [6.6823190428619, 53.36852938326687], [6.7346827619253595, 53.41474113980668]]], "type": "Polygon"}, "id": "3", "properties": {"max_vuln_score": 0.6667, "mean_vuln_score": 0.3282275715945595, "municipality": "Eemsmond", "std": 0.02467244310793862, "type": "coastal", "vuln_category": "High"}, "type": "Feature"}, {"bbox": [6.248069330443525, 53.28107646619713, 6.421080984607469, 53.404412324064985], "geometry": {"coordinates": [[[6.421080984607469, 53.34595722327014], [6.414660042239703, 53.39409225389874], [6.334451780134093, 53.404412324064985], [6.273277776462305, 53.38343620588595], [6.248069330443525, 53.34732030194951], [6.27207852913139, 53.31102006287199], [6.331742751407043, 53.28107646619713], [6.392941473040025, 53.30992107731526], [6.421080984607469, 53.34595722327014]]], "type": "Polygon"}, "id": "4", "properties": {"max_vuln_score": 0.3333, "mean_vuln_score": 0.1859337363321184, "municipality": "De Marne", "std": 0.09988278825362841, "type": "coastal", "vuln_category": "Low"}, "type": "Feature"}, {"bbox": [6.643277564682775, 53.27350172196994, 6.792690294877779, 53.36560104458357], "geometry": {"coordinates": [[[6.792690294877779, 53.32421494431596], [6.777866930657835, 53.356662039860105], [6.724198004173608, 53.36560104458357], [6.674694487296475, 53.35495634232969], [6.643277564682775, 53.325869126869385], [6.667198885188409, 53.292817489369924], [6.721343664516233, 53.27350172196994], [6.769173195610931, 53.29625385408691], [6.792690294877779, 53.32421494431596]]], "type": "Polygon"}, "id": "5", "properties": {"max_vuln_score": 0.3333, "mean_vuln_score": 0.3160994370161858, "municipality": "Loppersum", "std": 0.04410754813008621, "type": "rural", "vuln_category": "Low"}, "type": "Feature"}, {"bbox": [6.783422820583712, 53.271288003697904, 6.9017374029138745, 53.343537449888956], "geometry": {"coordinates": [[[6.9017374029138745, 53.30491704768728], [6.880494765866092, 53.32756947076286], [6.843641393815375, 53.343537449888956], [6.8082626425291055, 53.3269029057754], [6.783422820583712, 53.30635006452998], [6.805518466915498, 53.28444095757033], [6.841202500151382, 53.271288003697904], [6.88630607895859, 53.27821674093122], [6.9017374029138745, 53.30491704768728]]], "type": "Polygon"}, "id": "6", "properties": {"max_vuln_score": 0.3333, "mean_vuln_score": 0.32801077688299385, "municipality": "Appingedam", "std": 0.024747235921895292, "type": "urban_small", "vuln_category": "Low"}, "type": "Feature"}, {"bbox": [6.856690124754382, 53.27212333248123, 7.003935108114978, 53.371526182464024], "geometry": {"coordinates": [[[7.003935108114978, 53.321559132435944], [7.003778303628232, 53.36303807198938], [6.9347455795343, 53.371526182464024], [6.875230890650692, 53.358546198245264], [6.856690124754382, 53.32344954814535], [6.876226519996219, 53.28989993464682], [6.931179704076809, 53.27212333248123], [6.998795513975665, 53.28130098423794], [7.003935108114978, 53.321559132435944]]], "type": "Polygon"}, "id": "7", "properties": {"max_vuln_score": 0.3333, "mean_vuln_score": 0.3325410012319408, "municipality": "Delfzijl", "std": 0.009449242110432967, "type": "port", "vuln_category": "Low"}, "type": "Feature"}, {"bbox": [6.501615819587767, 53.2475651687546, 6.647320122619031, 53.32785812045442], "geometry": {"coordinates": [[[6.647320122619031, 53.28988184141197], [6.630579524137221, 53.32462895719272], [6.572924341039299, 53.32785812045442], [6.518582264612607, 53.323629872011516], [6.501615819587767, 53.29132181823087], [6.513103241014352, 53.25651693298635], [6.570719306360234, 53.2475651687546], [6.623220563298455, 53.2588354476932], [6.647320122619031, 53.28988184141197]]], "type": "Polygon"}, "id": "8", "properties": {"max_vuln_score": 0.3333, "mean_vuln_score": 0.2385460713781916, "municipality": "Bedum", "std": 0.08895074247616447, "type": "rural", "vuln_category": "Low"}, "type": "Feature"}, {"bbox": [6.63956194698395, 53.216465358125966, 6.763002129596306, 53.290094220096925], "geometry": {"coordinates": [[[6.763002129596306, 53.25266650217548], [6.735333905419604, 53.27923238889119], [6.691862390235971, 53.290094220096925], [6.6497614939731555, 53.278942289510866], [6.63956194698395, 53.254017607801174], [6.654231941980774, 53.23233164544633], [6.689639661713039, 53.216465358125966], [6.7388468962281864, 53.223537523331906], [6.763002129596306, 53.25266650217548]]], "type": "Polygon"}, "id": "9", "properties": {"max_vuln_score": 0.3333, "mean_vuln_score": 0.2540600615384615, "municipality": "Ten Boer", "std": 0.0816901264105472, "type": "rural", "vuln_category": "Low"}, "type": "Feature"}, {"bbox": [6.716468870342624, 53.14134008410967, 6.888096491570951, 53.24744533231669], "geometry": {"coordinates": [[[6.888096491570951, 53.197246333736636], [6.877559354504274, 53.237839170119805], [6.810367312439434, 53.24541560912461], [6.7298688744583135, 53.24744533231669], [6.716468870342624, 53.19927114572798], [6.735645199729748, 53.1559113267661], [6.80694741454384, 53.14134008410967], [6.87512052648329, 53.15673375351104], [6.888096491570951, 53.197246333736636]]], "type": "Polygon"}, "id": "10", "properties": {"max_vuln_score": 0.3333, "mean_vuln_score": 0.23883161894662422, "municipality": "Slochteren", "std": 0.08976426000606141, "type": "rural", "vuln_category": "Low"}, "type": "Feature"}, {"bbox": [6.874956291866953, 53.151192812230086, 7.035513130592598, 53.240347818431424], "geometry": {"coordinates": [[[7.035513130592598, 53.195310988838806], [7.006573981519399, 53.22400989552099], [6.960005143009259, 53.240347818431424], [6.903036123830361, 53.23103852246991], [6.874956291866953, 53.19741004344228], [6.908830926098569, 53.167817405738305], [6.9567666349012915, 53.151192812230086], [7.013540596223794, 53.16171845871348], [7.035513130592598, 53.195310988838806]]], "type": "Polygon"}, "id": "11", "properties": {"max_vuln_score": 0.3333, "mean_vuln_score": 0.300977002967359, "municipality": "Scheemda", "std": 0.05904028550197846, "type": "rural", "vuln_category": "Low"}, "type": "Feature"}, {"bbox": [6.983847911642182, 53.14245250322359, 7.112088111436985, 53.21474968552757], "geometry": {"coordinates": [[[7.112088111436985, 53.1762592095347], [7.088563168193229, 53.200731814073144], [7.048905649045209, 53.21474968552757], [7.012022478837368, 53.19945164768216], [6.983847911642182, 53.17803551953125], [7.005357872883568, 53.152994001782105], [7.046131904879892, 53.14245250322359], [7.09319826423557, 53.14836945259136], [7.112088111436985, 53.1762592095347]]], "type": "Polygon"}, "id": "12", "properties": {"max_vuln_score": 0.3333, "mean_vuln_score": 0.31356713833157335, "municipality": "Winschoten", "std": 0.04706673723394986, "type": "urban_small", "vuln_category": "Low"}, "type": "Feature"}, {"bbox": [6.1606294541182, 53.11574546199532, 6.324758572050488, 53.20977008536347], "geometry": {"coordinates": [[[6.324758572050488, 53.16702761422593], [6.29116826677085, 53.19792804162166], [6.240374175228325, 53.20977008536347], [6.18194778177648, 53.20306090941033], [6.1606294541182, 53.16819881653707], [6.171744200649107, 53.127817453030204], [6.238523505795667, 53.11574546199532], [6.296000582833305, 53.13288392692811], [6.324758572050488, 53.16702761422593]]], "type": "Polygon"}, "id": "13", "properties": {"max_vuln_score": 0.2222, "mean_vuln_score": 0.0020669767441860464, "municipality": "Grootegast", "std": 0.015576264596143809, "type": "inland", "vuln_category": "Low"}, "type": "Feature"}, {"bbox": [6.268715498199532, 53.07902509232112, 6.434805504502625, 53.18253142626582], "geometry": {"coordinates": [[[6.434805504502625, 53.13017083109601], [6.41424006906884, 53.16349851838776], [6.359509246748575, 53.18253142626582], [6.308459532523577, 53.161608108868656], [6.268715498199532, 53.13150793644285], [6.299022906287911, 53.096039713646455], [6.357189970988567, 53.07902509232112], [6.4163145690087875, 53.0949554553213], [6.434805504502625, 53.13017083109601]]], "type": "Polygon"}, "id": "14", "properties": {"max_vuln_score": 0.2222, "mean_vuln_score": 0.003817341173757639, "municipality": "Leek", "std": 0.02065579394084156, "type": "inland", "vuln_category": "Low"}, "type": "Feature"}, {"bbox": [6.17106796351361, 53.0537589343872, 6.312304530456886, 53.14012413657139], "geometry": {"coordinates": [[[6.312304530456886, 53.09523384724172], [6.2963352155344126, 53.12995984714555], [6.239002457740039, 53.14012413657139], [6.181590977924882, 53.13058980253866], [6.17106796351361, 53.09624170966607], [6.185549506624055, 53.06483741943163], [6.237308488203967, 53.0537589343872], [6.29080295616113, 53.063285616900394], [6.312304530456886, 53.09523384724172]]], "type": "Polygon"}, "id": "15", "properties": {"max_vuln_score": 0.1111, "mean_vuln_score": 0.0001230173010380623, "municipality": "Marum", "std": 0.0036951290522818513, "type": "inland", "vuln_category": "Extremely Low"}, "type": "Feature"}, {"bbox": [6.5173549941509, 53.12255354895485, 6.657688186000652, 53.20278367220317], "geometry": {"coordinates": [[[6.657688186000652, 53.1639616057871], [6.642219007829089, 53.190040701088556], [6.5994268729906045, 53.20278367220317], [6.547695926514393, 53.196029073481355], [6.5173549941509, 53.16536670829786], [6.540238638640525, 53.130762449127765], [6.59718279271797, 53.12255354895485], [6.64693458521295, 53.134352696465996], [6.657688186000652, 53.1639616057871]]], "type": "Polygon"}, "id": "16", "properties": {"max_vuln_score": 0.3333, "mean_vuln_score": 0.0803750195526357, "municipality": "Haren", "std": 0.08382817250993384, "type": "suburban", "vuln_category": "Low"}, "type": "Feature"}, {"bbox": [6.673278170357525, 53.100844009489556, 6.837649154277194, 53.19832338496631], "geometry": {"coordinates": [[[6.837649154277194, 53.14394519407395], [6.801970042111432, 53.17663353766412], [6.748955091254146, 53.19832338496631], [6.69662275353162, 53.176599779627004], [6.673278170357525, 53.14582189421432], [6.698735592977359, 53.116871628553916], [6.745893993039198, 53.100844009489556], [6.792449395461967, 53.11677432487333], [6.837649154277194, 53.14394519407395]]], "type": "Polygon"}, "id": "17", "properties": {"max_vuln_score": 0.3333, "mean_vuln_score": 0.1477835439670081, "municipality": "Hoogezand-Sappemeer", "std": 0.09760064306206921, "type": "urban_small", "vuln_category": "Low"}, "type": "Feature"}, {"bbox": [6.8083489051311465, 53.09600695848172, 6.932648079773775, 53.19153040758043], "geometry": {"coordinates": [[[6.932648079773775, 53.14275769309417], [6.914926362102442, 53.17132832950305], [6.868448014485595, 53.19153040758043], [6.817201164987439, 53.17463409869059], [6.8083489051311465, 53.144296248039886], [6.8194980914463414, 53.116260529268715], [6.865185565125186, 53.09600695848172], [6.920965673596476, 53.10962163381611], [6.932648079773775, 53.14275769309417]]], "type": "Polygon"}, "id": "18", "properties": {"max_vuln_score": 0.3333, "mean_vuln_score": 0.20788650306748468, "municipality": "Menterwolde", "std": 0.09291706265610448, "type": "rural", "vuln_category": "Low"}, "type": "Feature"}, {"bbox": [6.796216308726191, 53.03300954547689, 6.948993293468514, 53.12430035914582], "geometry": {"coordinates": [[[6.948993293468514, 53.0706469534206], [6.910693708257418, 53.09848145373432], [6.866150152807486, 53.12430035914582], [6.811333749450923, 53.104956071130324], [6.796216308726191, 53.07254295448812], [6.814284933511456, 53.042744201560005], [6.863043038606764, 53.03300954547689], [6.919996022735586, 53.03676933540433], [6.948993293468514, 53.0706469534206]]], "type": "Polygon"}, "id": "19", "properties": {"max_vuln_score": 0.3333, "mean_vuln_score": 0.11425756273395259, "municipality": "Veendam", "std": 0.09201630294851526, "type": "urban_small", "vuln_category": "Low"}, "type": "Feature"}, {"bbox": [6.915418876910856, 53.02212873139976, 7.058637989080113, 53.114165088320696], "geometry": {"coordinates": [[[7.058637989080113, 53.069165965542105], [7.045273096205642, 53.105633062370295], [6.9853004068121525, 53.114165088320696], [6.933357017760738, 53.10183890681075], [6.915418876910856, 53.07108034807083], [6.9272492385939435, 53.03763509326637], [6.981916585493232, 53.02212873139976], [7.029618875083308, 53.04123995465306], [7.058637989080113, 53.069165965542105]]], "type": "Polygon"}, "id": "20", "properties": {"max_vuln_score": 0.6667, "mean_vuln_score": 0.1767507319742783, "municipality": "Pekela", "std": 0.09822942519330599, "type": "rural", "vuln_category": "High"}, "type": "Feature"}, {"bbox": [6.859012984335115, 52.91333221135256, 7.039439374980391, 53.04363376142035], "geometry": {"coordinates": [[[7.039439374980391, 52.97955500759252], [7.024574403812363, 53.02342747654845], [6.952880007238384, 53.04363376142035], [6.885944005909002, 53.021458225435055], [6.859012984335115, 52.98191321863688], [6.8680747072692645, 52.93296294083584], [6.948201199022268, 52.91333221135256], [7.027040639892558, 52.93250315739218], [7.039439374980391, 52.97955500759252]]], "type": "Polygon"}, "id": "21", "properties": {"max_vuln_score": 0.4444, "mean_vuln_score": 0.04974394965405565, "municipality": "Stadskanaal", "std": 0.07327499050271818, "type": "inland", "vuln_category": "Mid"}, "type": "Feature"}, {"bbox": [7.010317937455532, 52.97609175086354, 7.247581590768426, 53.084071794947455], "geometry": {"coordinates": [[[7.247581590768426, 53.03042546191751], [7.216945160717958, 53.081235922585876], [7.133462896531231, 53.084071794947455], [7.0637580175908585, 53.07489963804916], [7.010317937455532, 53.033880529464234], [7.049285218211059, 52.98494613379395], [7.129130449578486, 52.97609175086354], [7.212045415517887, 52.981049184435086], [7.247581590768426, 53.03042546191751]]], "type": "Polygon"}, "id": "22", "properties": {"max_vuln_score": 0.4444, "mean_vuln_score": 0.20369315259180698, "municipality": "Vlagtwedde", "std": 0.09913338469154519, "type": "inland", "vuln_category": "Mid"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_378040335d32b3caf90f9fe151248211.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["municipality", "vuln_category", "max_vuln_score", "mean_vuln_score"];
+    let aliases = ["Municipality:", "Vulnerability Tier:", "Max Vuln Index:", "Mean Vuln Index:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i].toLocaleString()}</th>
+            
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+    geo_json_378040335d32b3caf90f9fe151248211.bindPopup(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["municipality", "vuln_category", "max_vuln_score", "mean_vuln_score"];
+    let aliases = ["District:", "Category:", "Max Risk Score:", "Mean Score:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i].toLocaleString()}</th>
+            
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "className": "foliumpopup",
+});
+                     
+    
+            geo_json_378040335d32b3caf90f9fe151248211.addTo(map_ddc6885effe60829bbf5bd8839a52812);
+        
+    
+            var layer_control_a878f2b3080e7541140bb3207fefb78e_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_4c27e6d4bc9a9ae72bf4e25384efca51,
+                },
+                overlays :  {
+                    "Municipal Vulnerability Tiers" : geo_json_378040335d32b3caf90f9fe151248211,
+                },
+            };
+            let layer_control_a878f2b3080e7541140bb3207fefb78e = L.control.layers(
+                layer_control_a878f2b3080e7541140bb3207fefb78e_layers.base_layers,
+                layer_control_a878f2b3080e7541140bb3207fefb78e_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_ddc6885effe60829bbf5bd8839a52812);
+
+        
+</script>
+</html>
